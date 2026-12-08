@@ -1,25 +1,26 @@
 #include "DatoSensores.h"
 #include <iostream>
+
 using namespace std;
 
-DatoSensores::DatoSensores(double dato, string id) {
-    this->dato = dato;
-    this->idSensor = id;
-    this->timestamp = 0;
-    cout << "Dato base de sensor registrado (" << id << ")." << endl;
+DatoSensores::DatoSensores(double dato, const string& id)
+    : dato(dato), idSensor(id), timestamp(0) {
+    cout << "[DatoSensores] Dato base registrado para el sensor '"
+              << this->idSensor << "' (valor: " << this->dato << ")." << std::endl;
 }
 
-DatoSensores::~DatoSensores() {
+double DatoSensores::getDato() const {
+    return this->dato;
 }
 
-double DatoSensores::getDato() {
-    return 0.0;
+time_t DatoSensores::getTimestamp() const {
+    return this->timestamp;
 }
 
-time_t DatoSensores::getTimestamp() {
-    return 0;
+string DatoSensores::getID() const {
+    return this->idSensor;
 }
 
-string DatoSensores::getID() {
-    return "";
+void DatoSensores::setTimestamp(time_t nuevoTimestamp) {
+    this->timestamp = nuevoTimestamp;
 }

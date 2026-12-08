@@ -34,7 +34,7 @@ bool BaseDeDatos::validarEmpleado(int id, const string& nif) const {
 
 void BaseDeDatos::crearEmpleado(int id, const string& nif) {
     cout << "[BaseDeDatos] Registrando nuevo empleado..." << endl;
-    // El constructor de Empleado ya valida que id > 0 y nif no este vacio
+    // El constructor de Empleado ya valida que id > 0 y timestamp esta a 0 ya que aun no inicia
     Empleado nuevo(id, nif, 0);
 
     auto resultado = listaEmpleados.insert(nuevo);
