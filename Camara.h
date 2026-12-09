@@ -1,18 +1,39 @@
 #ifndef CAMARA_H
 #define CAMARA_H
 
-class Camara 
-{
-protected: //para la herencia
-    int numCamara;
+/**
+ * @class Camara
+ * @brief Clase base que representa una cámara genérica del sistema multisensorial.
+ *
+ * Almacena el número identificador de la cámara y define una interfaz virtual
+ * para obtener la imagen y destruir instancias derivadas de forma segura.
+ */
+class Camara {
+protected:
+    int numCamara; ///< Número identificador de la cámara.
 
 public:
-    Camara (int num); //contructor
-    virtual ~Camara();//destructor virtual, para que pueda destruir cualquier tipo de camara (rgb o termica)
-    
-    //getters
-    int getNumCamara() const; //metodo para obtener numero
-    virtual void getImagen() const; //metodo virtual para que cada camara la modifique a su tipo de imagen
+    /**
+     * @brief Constructor de Camara.
+     * @param num Número identificador de la cámara.
+     */
+    explicit Camara(int num);
+
+    /**
+     * @brief Destructor virtual para permitir destrucción polimórfica de subclases.
+     */
+    virtual ~Camara() = default;
+
+    /**
+     * @brief Obtiene el número de la cámara.
+     * @return Identificador numérico (`numCamara`).
+     */
+    int getNumCamara() const;
+
+    /**
+     * @brief Captura u obtiene la imagen asociada a la cámara.
+     */
+    virtual void getImagen() const;
 };
 
 #endif
