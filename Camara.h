@@ -1,6 +1,8 @@
 #ifndef CAMARA_H
 #define CAMARA_H
 
+#include "ExcepcionSistema.h"
+
 /**
  * @class Camara
  * @brief Clase base que representa una cámara genérica del sistema multisensorial.
